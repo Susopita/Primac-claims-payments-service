@@ -1,0 +1,29 @@
+services:
+  primac-claims-payments-service:
+    image: primac_claims_payments_service
+    build:
+      context: .
+      dockerfile: DockerFile
+    ports:
+      - "3000:3000"
+    environment:
+      - RUST_LOG=debug
+    depends_on:
+      - apache-cassandra
+  apache-cassandra:
+    image: cassandra:4.0.0
+    ports:
+      - "9042:9042"
+    volumes:
+      - primac_data:/var/lib/cassandra
+
+networks:
+  primac_network:
+    name: primac_network
+
+volumes:  
+  primac_data:
+    driver: local
+    driver_opts:
+      device: /mnt/cassandra
+    name: primac_data
